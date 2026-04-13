@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에탄올 vs 다이메틸에터 — 구조 & 극성 비교</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --blue-dark: #1a3a5c;
+    --blue-mid: #2563a8;
+    --blue-light: #4a90d9;
+    --blue-pale: #e8f1fb;
+    --gray-light: #f4f7fb;
+    --text: #1e2d3d;
+    --shadow: 0 4px 24px rgba(37,99,168,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--gray-light);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+    color: white;
+    padding: 22px 32px 18px;
+    box-shadow: 0 2px 12px rgba(26,58,92,0.18);
+  }
+  header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  header p { font-size: 13px; opacity: 0.8; font-weight: 300; }
+
+  .main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 40px; }
+
+  .concept-bar {
+    background: white; border-radius: 16px; box-shadow: var(--shadow);
+    padding: 16px 24px; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    border-left: 5px solid var(--blue-light);
+  }
+  .concept-bar .label { font-size: 12px; font-weight: 700; color: var(--blue-mid); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+  .concept-bar .text { font-size: 14px; line-height: 1.6; flex: 1; }
+  .concept-bar .formula-tag {
+    background: var(--blue-pale); border-radius: 8px; padding: 4px 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600;
+    color: var(--blue-dark); white-space: nowrap;
+  }
+
+  .molecule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+  .mol-card { background: white; border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .mol-card-header { padding: 16px 22px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .mol-card-header.ethanol { background: linear-gradient(90deg,#e8f1fb,#d0e4f7); border-bottom: 2px solid #4a90d9; }
+  .mol-card-header.dme { background: linear-gradient(90deg,#fff0e8,#ffe0cc); border-bottom: 2px solid #e07a2a; }
+  .mol-card-header .name { font-size: 16px; font-weight: 700; }
+  .mol-card-header .formula { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #555; }
+  .polarity-badge { border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 700; }
+  .polar-badge { background: #d4edda; color: #155724; }
+  .weak-badge { background: #fff3cd; color: #856404; }
+
+  canvas { display: block; width: 100%; height: 280px; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+
+  .mol-info { padding: 14px 22px 18px; }
+  .mol-info .struct-label { font-size: 11px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .mol-info .struct-formula { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--blue-dark); margin-bottom: 10px; font-weight: 600; }
+  .key-group { display: inline-flex; align-items: center; gap: 5px; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 500; }
+  .key-group.oh { background: #d4edda; color: #155724; }
+  .key-group.ether { background: #ffecd2; color: #7c4a03; }
+
+  .controls-row { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .ctrl-btn {
+    padding: 9px 20px; border-radius: 10px; border: 2px solid var(--blue-light);
+    background: white; color: var(--blue-mid); font-size: 13px; font-weight: 600;
+    font-family: 'Noto Sans KR', sans-serif; cursor: pointer; transition: all 0.18s;
+  }
+  .ctrl-btn:hover { background: var(--blue-pale); }
+  .ctrl-btn.active { background: var(--blue-mid); color: white; border-color: var(--blue-mid); }
+
+  .compare-section { background: white; border-radius: 18px; box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 20px; }
+  .compare-section h2 { font-size: 16px; font-weight: 700; color: var(--blue-dark); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--blue-pale); }
+
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .compare-table th { background: var(--blue-pale); color: var(--blue-dark); font-weight: 700; padding: 10px 14px; text-align: center; }
+  .compare-table th:first-child { text-align: left; border-radius: 10px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 10px 0 0; }
+  .compare-table td { padding: 10px 14px; border-bottom: 1px solid #eef3f9; text-align: center; vertical-align: middle; }
+  .compare-table td:first-child { text-align: left; font-weight: 500; color: #555; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #fafcff; }
+  .val-blue { color: var(--blue-mid); font-weight: 700; }
+  .val-orange { color: #e07a2a; font-weight: 700; }
+  .val-green { color: #155724; font-weight: 700; }
+  .val-red { color: #721c24; font-weight: 700; }
+
+  .legend-row {
+    background: white; border-radius: 14px; padding: 14px 22px;
+    box-shadow: var(--shadow); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .legend-row .leg-title { font-size: 13px; font-weight: 700; color: var(--blue-dark); }
+  .legend-row .item { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+  .legend-row .hint { font-size: 12px; color: #888; margin-left: auto; }
+
+  footer { text-align: center; color: #aaa; font-size: 12px; padding-bottom: 20px; }
+
+  @media (max-width: 700px) {
+    .molecule-grid { grid-template-columns: 1fr; }
+    .mol-card-header { flex-wrap: wrap; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>에탄올 vs 다이메틸에터 — 구조 & 극성 비교</h1>
+  <p>분자식은 같지만(C₂H₆O), 구조가 달라 성질이 달라진다</p>
+</header>
+
+<div class="main">
+
+  <div class="concept-bar">
+    <div class="label">핵심 개념</div>
+    <div class="text">
+      에탄올과 다이메틸에터는 <strong>분자식이 C₂H₆O로 동일한 구조 이성질체</strong>입니다.
+      그러나 구조가 달라 <strong>극성, 끓는점/녹는점, 화학적 성질</strong>이 크게 다릅니다.
+    </div>
+    <div class="formula-tag">C₂H₆O</div>
+  </div>
+
+  <div class="controls-row">
+    <button class="ctrl-btn active" id="btn-rotate" onclick="toggleRotation()">⟳ 자동 회전</button>
+    <button class="ctrl-btn" id="btn-dipole" onclick="toggleDipole()">⇢ 쌍극자 표시</button>
+    <button class="ctrl-btn" onclick="resetView()">↺ 초기화</button>
+  </div>
+
+  <div class="molecule-grid">
+    <div class="mol-card">
+      <div class="mol-card-header ethanol">
+        <div>
+          <div class="name" style="color:#1a3a5c;">에탄올 (Ethanol)</div>
+          <div class="formula">C₂H₅OH</div>
+        </div>
+        <span class="polarity-badge polar-badge">극성 분자</span>
+      </div>
+      <canvas id="canvas-ethanol"></canvas>
+      <div class="mol-info">
+        <div class="struct-label">구조식</div>
+        <div class="struct-formula">CH₃ — CH₂ — O — H</div>
+        <span class="key-group oh">🔴 하이드록시기 (-OH) 포함</span>
+      </div>
+    </div>
+
+    <div class="mol-card">
+      <div class="mol-card-header dme">
+        <div>
+          <div class="name" style="color:#6b3000;">다이메틸에터 (DME)</div>
+          <div class="formula">CH₃OCH₃</div>
+        </div>
+        <span class="polarity-badge weak-badge">약한 극성 분자</span>
+      </div>
+      <canvas id="canvas-dme"></canvas>
+      <div class="mol-info">
+        <div class="struct-label">구조식</div>
+        <div class="struct-formula">CH₃ — O — CH₃</div>
+        <span class="key-group ether">🟠 에터 결합 (-O-) 포함</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-section">
+    <h2>📊 성질 비교</h2>
+    <table class="compare-table">
+      <tr>
+        <th>성질</th>
+        <th>에탄올 (C₂H₅OH)</th>
+        <th>다이메틸에터 (CH₃OCH₃)</th>
+      </tr>
+      <tr>
+        <td>녹는점</td>
+        <td class="val-blue">-114.1 °C</td>
+        <td class="val-orange">-141.5 °C</td>
+      </tr>
+      <tr>
+        <td>끓는점</td>
+        <td class="val-blue">78.4 °C</td>
+        <td class="val-orange">-24.8 °C</td>
+      </tr>
+      <tr>
+        <td>물질의 극성</td>
+        <td class="val-blue">극성 분자</td>
+        <td class="val-orange">약한 극성 분자</td>
+      </tr>
+      <tr>
+        <td>구조의 비대칭 정도</td>
+        <td class="val-blue">비대칭이 심함<br><small style="font-weight:400;color:#555">(-OH로 인해 한쪽으로 치우침)</small></td>
+        <td class="val-orange">비대칭이 약함<br><small style="font-weight:400;color:#555">(C-O-C 구조로 좌우 대칭에 가까움)</small></td>
+      </tr>
+      <tr>
+        <td>금속 나트륨(Na)과의 반응</td>
+        <td class="val-green">반응함 ✓<br><small style="font-weight:400;color:#155724">2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑</small></td>
+        <td class="val-red">반응 안 함 ✗<br><small style="font-weight:400;color:#721c24">-OH 없음 → Na과 반응 불가</small></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="legend-row">
+    <span class="leg-title">범례</span>
+    <span class="item">
+      <svg width="36" height="14"><defs><marker id="ah1" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ef4444"/></marker></defs><line x1="2" y1="7" x2="30" y2="7" stroke="#ef4444" stroke-width="3" marker-end="url(#ah1)"/></svg>
+      결합 쌍극자 (δ⁻ 방향)
+    </span>
+    <span class="item">
+      <svg width="36" height="14"><defs><marker id="ah2" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6d28d9"/></marker></defs><line x1="2" y1="7" x2="30" y2="7" stroke="#6d28d9" stroke-width="5" marker-end="url(#ah2)"/></svg>
+      알짜 쌍극자 모멘트 (μ)
+    </span>
+    <span class="hint">마우스 드래그로 회전 가능</span>
+  </div>
+
+</div>
+
+<footer>에탄올 vs 다이메틸에터 구조 & 극성 비교 시뮬레이션</footer>
+
+<script>
+let showDipole = false;
+let autoRotate = true;
+let rotX = 0.3, rotY = 0.3;
+let dragging = false, lastX = 0, lastY = 0;
+
+const ethanol = {
+  atoms: [
+    { id:'C1', el:'C', x:-1.1, y:0.15,  z:0.0  },
+    { id:'C2', el:'C', x:0.15, y:-0.15, z:0.0  },
+    { id:'O',  el:'O', x:1.0,  y:0.75,  z:0.0  },
+    { id:'H',  el:'H', x:1.82, y:0.35,  z:0.0  },
+    { id:'H1', el:'H', x:-1.2, y:1.18,  z:0.0  },
+    { id:'H2', el:'H', x:-1.58,y:-0.12, z:0.82 },
+    { id:'H3', el:'H', x:-1.58,y:-0.12, z:-0.82},
+    { id:'H4', el:'H', x:0.25, y:-1.18, z:0.82 },
+    { id:'H5', el:'H', x:0.25, y:-1.18, z:-0.82},
+  ],
+  bonds: [['C1','C2'],['C2','O'],['O','H'],['C1','H1'],['C1','H2'],['C1','H3'],['C2','H4'],['C2','H5']],
+  dipoles: [
+    { from:[0.15,-0.15,0], to:[1.0,0.75,0], type:'bond', label:'C-O' },
+    { from:[1.82,0.35,0],  to:[1.0,0.75,0], type:'bond', label:'O-H' },
+    { from:[-0.3,0,0], to:[1.45,1.35,0], type:'net', label:'μ' },
+  ],
+  name:'ethanol'
+};
+
+const dme = {
+  atoms: [
+    { id:'O',  el:'O', x:0.0,  y:0.55,  z:0.0  },
+    { id:'C1', el:'C', x:-1.0, y:-0.15, z:0.0  },
+    { id:'C2', el:'C', x:1.0,  y:-0.15, z:0.0  },
+    { id:'H1', el:'H', x:-1.1, y:-0.9,  z:0.82 },
+    { id:'H2', el:'H', x:-1.1, y:-0.9,  z:-0.82},
+    { id:'H3', el:'H', x:-1.78,y:0.42,  z:0.0  },
+    { id:'H4', el:'H', x:1.1,  y:-0.9,  z:0.82 },
+    { id:'H5', el:'H', x:1.1,  y:-0.9,  z:-0.82},
+    { id:'H6', el:'H', x:1.78, y:0.42,  z:0.0  },
+  ],
+  bonds: [['O','C1'],['O','C2'],['C1','H1'],['C1','H2'],['C1','H3'],['C2','H4'],['C2','H5'],['C2','H6']],
+  dipoles: [
+    { from:[-0.65,0.05,0], to:[0.0,0.55,0], type:'bond', label:'C-O' },
+    { from:[0.65,0.05,0],  to:[0.0,0.55,0], type:'bond', label:'C-O' },
+    { from:[0.0,-0.5,0],   to:[0.0,1.3,0],  type:'net',  label:'μ' },
+  ],
+  name:'dme'
+};
+
+const colors = { C:'#555555', O:'#e05c5c', H:'#eeeeee' };
+const radii  = { C:22, O:24, H:12 };
+
+function rotatePoint(p, rx, ry) {
+  let {x,y,z} = p;
+  let y2=y*Math.cos(rx)-z*Math.sin(rx), z2=y*Math.sin(rx)+z*Math.cos(rx); y=y2; z=z2;
+  let x2=x*Math.cos(ry)+z*Math.sin(ry), z3=-x*Math.sin(ry)+z*Math.cos(ry);
+  return {x:x2,y,z:z3};
+}
+
+function project(p, W, H, scale) {
+  const fov=5.5, dz=fov+p.z*0.15;
+  return {sx:W/2+(p.x/dz)*scale, sy:H/2-(p.y/dz)*scale, sz:p.z};
+}
+
+function lighten(hex,a){let[r,g,b]=hexRgb(hex);return `rgb(${Math.min(255,r+a)},${Math.min(255,g+a)},${Math.min(255,b+a)})`;}
+function darken(hex,a) {let[r,g,b]=hexRgb(hex);return `rgb(${Math.max(0,r-a)},${Math.max(0,g-a)},${Math.max(0,b-a)})`;}
+function hexRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255];}
+
+function drawArrow(ctx,x1,y1,x2,y2,color,lw,isNet){
+  const angle=Math.atan2(y2-y1,x2-x1),len=Math.hypot(x2-x1,y2-y1),hl=Math.min(18,len*0.38);
+  ctx.save();
+  // glow for net dipole
+  if(isNet){
+    ctx.shadowColor=color; ctx.shadowBlur=10;
+  }
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(angle)*hl*0.5,y2-Math.sin(angle)*hl*0.5);ctx.stroke();
+  ctx.shadowBlur=0;
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hl*Math.cos(angle-0.38),y2-hl*Math.sin(angle-0.38));ctx.lineTo(x2-hl*Math.cos(angle+0.38),y2-hl*Math.sin(angle+0.38));ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+
+function drawMolecule(canvas, mol, rx, ry) {
+  const ctx=canvas.getContext('2d');
+  const dpr=window.devicePixelRatio||1;
+  const W=canvas.width/dpr, H=canvas.height/dpr;
+  const scale=Math.min(W,H)*0.55;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*0.6);
+  bg.addColorStop(0,'#f4f9ff');bg.addColorStop(1,'#ddeaf8');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+  const projected=mol.atoms.map(a=>{const rot=rotatePoint(a,rx,ry);const pr=project(rot,W,H,scale);return{...a,...pr,rz:rot.z};});
+  const atomMap={};projected.forEach(a=>{atomMap[a.id]=a;});
+  const sorted=[...projected].sort((a,b)=>a.rz-b.rz);
+
+  mol.bonds.forEach(([a1id,a2id])=>{
+    const a1=atomMap[a1id],a2=atomMap[a2id];
+    ctx.save();ctx.strokeStyle='#bbb';ctx.lineWidth=3;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(a1.sx,a1.sy);ctx.lineTo(a2.sx,a2.sy);ctx.stroke();ctx.restore();
+  });
+
+  sorted.forEach(a=>{
+    const r=(radii[a.el]||14)*(1+a.rz*0.04);
+    const grad=ctx.createRadialGradient(a.sx-r*0.3,a.sy-r*0.3,r*0.05,a.sx,a.sy,r);
+    const base=colors[a.el]||'#aaa';
+    grad.addColorStop(0,lighten(base,60));grad.addColorStop(0.5,base);grad.addColorStop(1,darken(base,40));
+    ctx.beginPath();ctx.arc(a.sx,a.sy,r,0,Math.PI*2);
+    ctx.fillStyle=grad;ctx.fill();
+    ctx.strokeStyle=darken(base,20);ctx.lineWidth=1.2;ctx.stroke();
+    if(a.el!=='H'||r>16){
+      ctx.font=`bold ${Math.max(9,r*0.72)}px JetBrains Mono,monospace`;
+      ctx.fillStyle=a.el==='H'?'#555':'#fff';
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(a.el,a.sx,a.sy);
+    }
+  });
+
+  // 쌍극자 화살표 — 원자보다 나중에 그려서 항상 맨 앞에 표시
+  if(showDipole){
+    mol.dipoles.forEach(d=>{
+      const f=rotatePoint({x:d.from[0],y:d.from[1],z:d.from[2]},rx,ry);
+      const t=rotatePoint({x:d.to[0],y:d.to[1],z:d.to[2]},rx,ry);
+      const pf=project(f,W,H,scale),pt=project(t,W,H,scale);
+      const isNet=d.type==='net';
+      const color=isNet?'#6d28d9':'#ef4444';
+      const lw=isNet?5:3;
+      drawArrow(ctx,pf.sx,pf.sy,pt.sx,pt.sy,color,lw,isNet);
+      const lx=pt.sx+8, ly=pt.sy-8;
+      const txt=isNet?'μ (알짜)':d.label;
+      ctx.save();
+      ctx.font=isNet?'bold 13px Noto Sans KR,sans-serif':'bold 11px Noto Sans KR,sans-serif';
+      const tw=ctx.measureText(txt).width;
+      ctx.fillStyle=isNet?'rgba(109,40,217,0.15)':'rgba(239,68,68,0.12)';
+      ctx.beginPath();ctx.roundRect(lx-4,ly-13,tw+10,18,6);ctx.fill();
+      ctx.fillStyle=color;
+      ctx.textAlign='left';ctx.textBaseline='middle';
+      ctx.fillText(txt,lx,ly-4);
+      ctx.restore();
+    });
+  }
+}
+
+function setupCanvas(id){
+  const c=document.getElementById(id);
+  const dpr=window.devicePixelRatio||1;
+  c.width=(c.offsetWidth||500)*dpr;
+  c.height=280*dpr;
+  c.getContext('2d').scale(dpr,dpr);
+  return c;
+}
+
+const cE=setupCanvas('canvas-ethanol');
+const cD=setupCanvas('canvas-dme');
+
+function onMove(cx,cy){if(!dragging)return;rotY+=(cx-lastX)*0.012;rotX+=(cy-lastY)*0.012;lastX=cx;lastY=cy;}
+document.addEventListener('mousemove',e=>onMove(e.clientX,e.clientY));
+document.addEventListener('touchmove',e=>{onMove(e.touches[0].clientX,e.touches[0].clientY);e.preventDefault();},{passive:false});
+document.addEventListener('mouseup',()=>dragging=false);
+document.addEventListener('touchend',()=>dragging=false);
+[cE,cD].forEach(c=>{
+  c.addEventListener('mousedown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;});
+  c.addEventListener('touchstart',e=>{dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;});
+});
+
+function render(){
+  if(autoRotate&&!dragging)rotY+=0.008;
+  drawMolecule(cE,ethanol,rotX,rotY);
+  drawMolecule(cD,dme,rotX,rotY);
+  requestAnimationFrame(render);
+}
+render();
+
+function toggleRotation(){autoRotate=!autoRotate;const b=document.getElementById('btn-rotate');b.classList.toggle('active',autoRotate);b.textContent=autoRotate?'⟳ 자동 회전':'⟳ 일시정지';}
+function toggleDipole(){showDipole=!showDipole;document.getElementById('btn-dipole').classList.toggle('active',showDipole);}
+function resetView(){rotX=0.3;rotY=0.3;}
+
+window.addEventListener('resize',()=>{[cE,cD].forEach(c=>{const dpr=window.devicePixelRatio||1;c.width=c.offsetWidth*dpr;c.height=280*dpr;c.getContext('2d').scale(dpr,dpr);});});
+</script>
+</body>
+</html>
