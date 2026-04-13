@@ -58,7 +58,8 @@
   .mol-card-header.ethanol { background: linear-gradient(90deg,#e8f1fb,#d0e4f7); border-bottom: 2px solid #4a90d9; }
   .mol-card-header.dme { background: linear-gradient(90deg,#fff0e8,#ffe0cc); border-bottom: 2px solid #e07a2a; }
   .mol-card-header .name { font-size: 16px; font-weight: 700; }
-  .mol-card-header .formula { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #555; }
+  .mol-card-header .formula { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #555; letter-spacing: -0.03em; }
+  .mol-card-header .formula sub { letter-spacing: 0; font-size: 0.72em; }
   .polarity-badge { border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 700; }
   .polar-badge { background: #d4edda; color: #155724; }
   .weak-badge { background: #fff3cd; color: #856404; }
@@ -68,7 +69,8 @@
 
   .mol-info { padding: 14px 22px 18px; }
   .mol-info .struct-label { font-size: 11px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
-  .mol-info .struct-formula { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--blue-dark); margin-bottom: 10px; font-weight: 600; }
+  .mol-info .struct-formula { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--blue-dark); margin-bottom: 10px; font-weight: 600; letter-spacing: -0.02em; }
+  .mol-info .struct-formula sub { letter-spacing: 0; font-size: 0.72em; }
   .key-group { display: inline-flex; align-items: center; gap: 5px; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 500; }
   .key-group.oh { background: #d4edda; color: #155724; }
   .key-group.ether { background: #ffecd2; color: #7c4a03; }
@@ -144,14 +146,14 @@
       <div class="mol-card-header ethanol">
         <div>
           <div class="name" style="color:#1a3a5c;">에탄올 (Ethanol)</div>
-          <div class="formula">C₂H₅OH</div>
+          <div class="formula">C<sub>2</sub>H<sub>5</sub>OH</div>
         </div>
         <span class="polarity-badge polar-badge">극성 분자</span>
       </div>
       <canvas id="canvas-ethanol"></canvas>
       <div class="mol-info">
         <div class="struct-label">구조식</div>
-        <div class="struct-formula">CH₃ — CH₂ — O — H</div>
+        <div class="struct-formula">CH<sub>3</sub> — CH<sub>2</sub> — O — H</div>
         <span class="key-group oh">🔴 하이드록시기 (-OH) 포함</span>
       </div>
     </div>
@@ -160,14 +162,14 @@
       <div class="mol-card-header dme">
         <div>
           <div class="name" style="color:#6b3000;">다이메틸에터 (DME)</div>
-          <div class="formula">CH₃OCH₃</div>
+          <div class="formula">CH<sub>3</sub>OCH<sub>3</sub></div>
         </div>
         <span class="polarity-badge weak-badge">약한 극성 분자</span>
       </div>
       <canvas id="canvas-dme"></canvas>
       <div class="mol-info">
         <div class="struct-label">구조식</div>
-        <div class="struct-formula">CH₃ — O — CH₃</div>
+        <div class="struct-formula">CH<sub>3</sub> — O — CH<sub>3</sub></div>
         <span class="key-group ether">🟠 에터 결합 (-O-) 포함</span>
       </div>
     </div>
